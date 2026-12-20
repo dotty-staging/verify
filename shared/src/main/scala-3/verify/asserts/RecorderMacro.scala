@@ -21,7 +21,7 @@ class RecorderMacro(using qctx0: Quotes) {
   import qctx0.reflect._
   import util._
 
-  private[this] val runtimeSym: Symbol = TypeRepr.of[RecorderRuntime[_, _]].typeSymbol
+  private[this] val runtimeSym: Symbol = TypeRepr.of[RecorderRuntime[?, ?]].typeSymbol
 
   def apply[A: Type, R: Type](
       recording: Expr[A],

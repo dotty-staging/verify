@@ -35,7 +35,7 @@ final class Task(task: TaskDef, opts: Options, cl: ClassLoader, execContext: Exe
     }
   }
 
-  def report(name: String, r: Result[_], loggers: Array[Logger]): Unit = {
+  def report(name: String, r: Result[?], loggers: Array[Logger]): Unit = {
     for (logger <- loggers) {
       logger.info(r.formatted(name, logger.ansiCodesSupported()))
     }
