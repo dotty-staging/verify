@@ -36,7 +36,7 @@ trait TestSuite[Env] extends AbstractTestSuite with Assertion {
         TestSpec.async[Env](name, f)
     }
 
-  lazy val properties: Properties[_] =
+  lazy val properties: Properties[?] =
     synchronized {
       if (!isInitialized) isInitialized = true
       Properties(setup _, (env: Env) => { tearDown(env); Void.UnitRef }, setupSuite _, tearDownSuite _, propertiesSeq)

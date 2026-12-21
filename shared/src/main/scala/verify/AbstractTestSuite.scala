@@ -16,5 +16,5 @@ import verify.platform.EnableReflectiveInstantiation
 
 @EnableReflectiveInstantiation
 trait AbstractTestSuite {
-  def properties: Properties[_]
+  def properties: Properties[?]
 }

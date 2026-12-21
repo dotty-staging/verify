@@ -17,7 +17,7 @@ import collection.mutable.ListBuffer
 import collection.immutable.TreeMap
 
 class ExpressionRenderer(showTypes: Boolean, shortString: Boolean) {
-  def render(recordedExpr: RecordedExpression[_]): String = {
+  def render(recordedExpr: RecordedExpression[?]): String = {
     val offset = recordedExpr.text.segmentLength(_.isWhitespace, 0)
     val intro = new StringBuilder().append(recordedExpr.text.trim())
     val lines = ListBuffer(new StringBuilder)

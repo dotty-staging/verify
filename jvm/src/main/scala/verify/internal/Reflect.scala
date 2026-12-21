@@ -30,7 +30,7 @@ object Reflect {
     }
   }
 
-  private def isModuleClass(clazz: Class[_]): Boolean = {
+  private def isModuleClass(clazz: Class[?]): Boolean = {
     try {
       val fld = clazz.getField("MODULE$")
       clazz.getName.endsWith("$") && (fld.getModifiers & Modifier.STATIC) != 0
@@ -39,7 +39,7 @@ object Reflect {
     }
   }
 
-  private def load(fqcn: String, loader: ClassLoader): Option[Class[_]] = {
+  private def load(fqcn: String, loader: ClassLoader): Option[Class[?]] = {
     try {
       /* initialize = false, so that the constructor of a module class is not
        * executed right away. It will only be executed when we call
